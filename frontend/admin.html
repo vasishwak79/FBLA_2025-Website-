@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style_admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main>
+    <h2>Pending Items & Claims</h2>
+    <div id="pending-items" class="item-grid"></div>
+  </main>
+
+  <div class="bottom-nav">
+    <a class="btn" href="index.html">Home</a>
+  </div>
+<script>
+  const token = localStorage.getItem("token");
+  if (!token) {
+    alert("Admin login required");
+    window.location.href = "admin_login.html";
+  }
+
+  document.getElementById("logoutBtn")?.addEventListener("click", () => {
+    localStorage.removeItem("token");
+    window.location.href = "admin_login.html";
+  });
+</script>
+</body>
+</html>
